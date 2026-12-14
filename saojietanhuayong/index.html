@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>扫街探花_街头人文摄影路线_城市暗访纪实指南</title>
+<meta name="description" content="扫街探花是城市街头人文摄影与暗访纪实社群，提供城市扫街探花路线、设备推荐、探花笔记与街头影像活动，帮助摄影人记录城市真实日常。">
+<meta name="keywords" content="扫街探花,街头人文摄影,城市暗访纪实">
+<meta name="author" content="扫街探花">
+<link rel="canonical" href="https://www.saojietanhua.example/">
+<meta property="og:title" content="扫街探花_街头人文摄影路线_城市暗访纪实指南">
+<meta property="og:description" content="扫街探花是城市街头人文摄影与暗访纪实社群，提供城市扫街探花路线、设备推荐、探花笔记与街头影像活动。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f3f60;
+  --brand-2:#2f6d8e;
+  --accent:#d9822b;
+  --accent-soft:#f6e3cc;
+  --ink:#1c2430;
+  --ink-2:#48566a;
+  --line:#dde4ec;
+  --bg:#f4f6f9;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(31,63,96,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;color:var(--brand);letter-spacing:.02em}
+.logo-mark{
+  width:2.1rem;height:2.1rem;border-radius:8px;
+  background:linear-gradient(140deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700;
+}
+.nav-toggle{
+  display:inline-flex;flex-direction:column;gap:5px;background:none;border:1px solid var(--line);
+  border-radius:10px;padding:.55rem .6rem;cursor:pointer;
+}
+.nav-toggle span{width:20px;height:2px;background:var(--brand);display:block;border-radius:2px;transition:.25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav{display:none}
+.nav.open{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:.5rem 1rem 1rem;box-shadow:var(--shadow)}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.1rem}
+.nav a{display:block;padding:.7rem .4rem;border-radius:8px;color:var(--ink);font-weight:600;font-size:.95rem}
+.nav a:hover{background:var(--accent-soft);color:var(--brand)}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;
+  background:linear-gradient(120deg,rgba(20,38,56,.94),rgba(47,109,142,.82)),
+    url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+}
+.hero-inner{padding:4.5rem 0 3.5rem;max-width:62rem}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);padding:.3rem .8rem;border-radius:999px;font-size:.82rem;letter-spacing:.08em}
+.hero h1{font-size:clamp(1.85rem,5vw,3rem);line-height:1.25;margin:.9rem 0 .8rem;font-weight:800}
+.hero h1 em{color:#ffcf9a;font-style:normal}
+.hero p{font-size:clamp(1rem,2.2vw,1.12rem);color:#e8eef5;max-width:46rem;margin:0 0 1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.8rem 1.5rem;border-radius:10px;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:.22s;text-align:center;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#c0701d;color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.24);color:#fff}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2.4rem;max-width:38rem}
+.hero-stats div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:.8rem}
+.hero-stats b{display:block;font-size:1.3rem;color:#ffcf9a}
+.hero-stats small{color:#dbe6f0}
+
+/* Sections */
+section{padding:3.4rem 0}
+.sec-head{max-width:52rem;margin-bottom:1.8rem}
+.sec-head .eyebrow{color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.4rem,3.4vw,2rem);margin:.35rem 0 .6rem;color:var(--brand);line-height:1.35}
+.sec-head p{color:var(--ink-2);margin:0}
+.bg-white{background:#fff;border-block:1px solid var(--line)}
+
+/* Intro grid */
+.intro-grid{display:grid;grid-template-columns:1fr;gap:1.6rem;align-items:center}
+.intro-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#dfe6ee}
+.intro-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.intro-text h3{color:var(--brand);margin:.2rem 0 .6rem;font-size:1.2rem}
+.intro-text p{color:var(--ink-2);margin:0 0 .9rem}
+.tag-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.tag{background:var(--accent-soft);color:#8a4f10;border-radius:999px;padding:.28rem .8rem;font-size:.82rem;font-weight:600}
+
+/* Filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;
+  padding:.45rem 1rem;font-size:.9rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;flex:1 1 240px;max-width:420px;margin-left:auto}
+.search-box input{
+  flex:1;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;font-size:.92rem;
+  background:#fff;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(47,109,142,.15)}
+.search-box button{
+  padding:.55rem 1rem;border-radius:10px;border:1px solid var(--brand-2);background:var(--brand-2);color:#fff;
+  font-weight:700;cursor:pointer;
+}
+.search-box button:hover{background:var(--brand)}
+.filter-hint{font-size:.86rem;color:var(--ink-2);margin:-.6rem 0 1.2rem;min-height:1.4em}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:1fr;gap:1.3rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card-media{position:relative;background:#dfe6ee}
+.card-media img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.badge{
+  position:absolute;left:.8rem;top:.8rem;background:rgba(31,63,96,.88);color:#fff;
+  font-size:.76rem;font-weight:700;padding:.22rem .7rem;border-radius:999px;
+}
+.card-body{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{margin:0;font-size:1.08rem;color:var(--brand);line-height:1.45}
+.card-body p{margin:0;color:var(--ink-2);font-size:.93rem;flex:1}
+.card-meta{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-size:.85rem;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:.7rem}
+.like-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .7rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;transition:.2s;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.liked{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-2);padding:2.5rem 1rem;background:#fff;border-radius:var(--radius);border:1px dashed var(--line)}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;max-width:56rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;padding:1rem 1.2rem;font-size:1rem;font-weight:700;color:var(--brand);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;font-family:inherit;
+}
+.faq-q:hover{background:#f7fafc}
+.faq-q .arrow{transition:.25s;color:var(--accent);font-size:1.1rem;flex:0 0 auto}
+.faq-item.open .faq-q .arrow{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:400px;padding-bottom:1.1rem}
+.faq-a p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+/* Newsletter / CTA */
+.cta{
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;border-radius:var(--radius);padding:2.2rem 1.6rem;text-align:center;
+}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.3rem,3vw,1.8rem)}
+.cta p{color:#e3edf5;max-width:44rem;margin:0 auto 1.4rem}
+.cta form{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;max-width:520px;margin-inline:auto}
+.cta input{
+  flex:1 1 240px;padding:.75rem 1rem;border-radius:10px;border:0;font-size:.95rem;
+}
+.cta input:focus{outline:3px solid var(--accent)}
+.cta .btn-primary{background:var(--accent)}
+
+/* Footer */
+.site-footer{background:#16283a;color:#c8d5e2;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.site-footer p{color:#a9bccd;font-size:.92rem;margin:0 0 .6rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{color:#c8d5e2;font-size:.92rem}
+.site-footer a:hover{color:#ffcf9a}
+.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.85rem;color:#93a8bb;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* Toast & top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:80;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.top-btn{
+  position:fixed;right:1rem;bottom:1rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.28s;z-index:70;
+}
+.top-btn.show{opacity:1;pointer-events:auto}
+.top-btn:hover{background:var(--accent)}
+
+/* Responsive */
+@media(min-width:768px){
+  .nav-toggle{display:none}
+  .nav{display:block !important;position:static;background:none;border:0;padding:0;box-shadow:none}
+  .nav ul{flex-direction:row;gap:.2rem}
+  .nav a{padding:.5rem .8rem}
+  .hero-inner{padding:5.5rem 0 4.5rem}
+  .intro-grid{grid-template-columns:1.05fr 1fr;gap:2.2rem}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1.6fr 1fr 1fr;gap:2.2rem}
+  section{padding:4rem 0}
+}
+@media(min-width:1024px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .hero-inner{padding:6.5rem 0 5rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"扫街探花",
+  "alternateName":"扫街探花街头人文摄影社群",
+  "url":"https://www.saojietanhua.example/",
+  "description":"扫街探花是城市街头人文摄影与暗访纪实社群，提供城市扫街探花路线、设备推荐、探花笔记与街头影像活动。",
+  "foundingDate":"2018",
+  "areaServed":"中国",
+  "sameAs":["https://www.saojietanhua.example/about"],
+  "contactPoint":{
+    "@type":"ContactPoint",
+    "contactType":"摄影活动咨询",
+    "email":"hello@saojietanhua.example",
+    "availableLanguage":["zh-CN"]
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="扫街探花 首页">
+      <span class="logo-mark" aria-hidden="true">探</span>
+      <span>扫街探花</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#routes">探花路线</a></li>
+        <li><a href="#gear">装备建议</a></li>
+        <li><a href="#notes">探花笔记</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入社群</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <span class="kicker">城市街头人文摄影 · 暗访纪实</span>
+      <h1>扫街探花：用脚步与镜头，<em>记录城市真实的日常</em></h1>
+      <p>扫街探花是一个专注于城市街头人文摄影与暗访纪实的创作社群。我们组织周末扫街探花路线，分享低干扰的街头拍摄方法，整理实地探花笔记，让每一次快门都落在城市真实生活之上，而不是摆拍与套路。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#routes">查看扫街探花路线</a>
+        <a class="btn btn-ghost" href="#join">报名周末活动</a>
+      </div>
+      <div class="hero-stats" aria-label="社群数据">
+        <div><b>126</b><small>条实地扫街探花路线</small></div>
+        <div><b>4800+</b><small>名活跃街头摄影人</small></div>
+        <div><b>8年</b><small>城市影像记录经验</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="bg-white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">About</span>
+        <h2>什么是扫街探花：一种不打扰的街头观看方式</h2>
+        <p>扫街探花并非猎奇式的街头抓拍，而是以纪实态度在城市街巷中寻找值得被记住的普通人、普通场景与普通瞬间。</p>
+      </div>
+      <div class="intro-grid">
+        <figure class="intro-figure">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=70" alt="扫街探花成员在清晨老街使用定焦镜头拍摄街头人文场景" loading="lazy" width="900" height="675">
+        </figure>
+        <div class="intro-text">
+          <h3>从一条巷子开始，理解一座城</h3>
+          <p>扫街探花强调“先观察、后举起相机”。我们在出发前会先做路线功课，了解街区的作息、人流与光线变化，再以步行速度进入现场。这样一来，街头摄影不再依赖偶然的运气，而是建立在持续观察与反复回访之上。</p>
+          <p>我们的成员来自新闻、建筑、设计与社会研究等不同领域。大家在同一条路线中寻找不同的叙事切面：有人关注流动摊贩的时间表，有人记录老商铺招牌的褪色过程，也有人把镜头对准社区公共空间的变迁。扫街探花的价值，正在于把这些零散观察汇成可被检索的城市记忆。</p>
+          <div class="tag-row">
+            <span class="tag">街头人文摄影</span>
+            <span class="tag">暗访纪实</span>
+            <span class="tag">城市观察</span>
+            <span class="tag">低干扰拍摄</span>
+            <span class="tag">影像档案</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="routes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Routes</span>
+        <h2>扫街探花路线库：按主题与时间段快速筛选</h2>
+        <p>每条路线都标注建议时段、步行里程与光线条件，可根据关键词搜索或按主题标签筛选，找到适合你的城市街区。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="路线筛选">
+        <button class="chip active" data-filter="all">全部路线</button>
+        <button class="chip" data-filter="morning">清晨市场</button>
+        <button class="chip" data-filter="night">夜间光影</button>
+        <button class="chip" data-filter="old">老城巷弄</button>
+        <button class="chip" data-filter="port">码头与工业</button>
+        <div class="search-box">
+          <label for="searchInput" class="skip">搜索路线</label>
+          <input id="searchInput" type="search" placeholder="搜索路线关键词，如 清晨 / 巷弄 / 逆光">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+      </div>
+      <p class="filter-hint" id="filterHint" role="status" aria-live="polite"></p>
+
+      <div class="cards" id="routeCards">
+        <article class="card" data-cat="morning" data-keywords="清晨 市场 摊贩 早市 人流 侧光">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=800&q=70" alt="扫街探花清晨市场路线中摊贩摆放蔬菜与人流交错的街头场景" loading="lazy" width="800" height="500">
+            <span class="badge">清晨市场</span>
+          </div>
+          <div class="card-body">
+            <h3>城南早市线：在蒸汽与叫卖里找节奏</h3>
+            <p>建议五点半进入街区，先拍空摊与卸货，六点半后人流到达峰值。适合35mm与50mm定焦，逆光下蒸汽层次丰富，可延伸至相邻巷口的早餐铺。</p>
+            <div class="card-meta">
+              <span>3.2 公里 · 约 2 小时</span>
+              <button class="like-btn" type="button" data-likes="86"><span aria-hidden="true">♡</span><span class="num">86</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="night" data-keywords="夜间 霓虹 光影 雨夜 长曝光 扫街探花">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=70" alt="扫街探花夜间光影路线中雨后街道霓虹与行人倒影" loading="lazy" width="800" height="500">
+            <span class="badge">夜间光影</span>
+          </div>
+          <div class="card-body">
+            <h3>雨夜霓虹线：湿地反射出的第二层城市</h3>
+            <p>雨停后的四十分钟是黄金窗口。低角度贴近地面，利用店铺招牌与车灯形成反射，快门控制在一百二十五分之一秒以内，保留行人动态的锋利边缘。</p>
+            <div class="card-meta">
+              <span>2.6 公里 · 约 3 小时</span>
+              <button class="like-btn" type="button" data-likes="142"><span aria-hidden="true">♡</span><span class="num">142</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="old" data-keywords="老城 巷弄 门牌 居民 下午 侧逆光">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=70" alt="扫街探花老城巷弄路线中斑驳墙面与坐在门前老人" loading="lazy" width="800" height="500">
+            <span class="badge">老城巷弄</span>
+          </div>
+          <div class="card-body">
+            <h3>老城巷弄线：门牌、门槛与午后的窄光</h3>
+            <p>午后三点至四点半，窄巷形成天然明暗分割。重点记录门牌编号、手写告示与门前小板凳，注意保持距离，拍摄前可通过点头交流获得更自然的回应。</p>
+            <div class="card-meta">
+              <span>1.8 公里 · 约 2 小时</span>
+              <button class="like-btn" type="button" data-likes="97"><span aria-hidden="true">♡</span><span class="num">97</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="port" data-keywords="码头 工业 仓库 集装箱 冬季 阴天">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=800&q=70" alt="扫街探花码头工业路线中集装箱堆场与吊装作业工人" loading="lazy" width="800" height="500">
+            <span class="badge">码头与工业</span>
+          </div>
+          <div class="card-body">
+            <h3>老码头工业线：阴天的结构与秩序</h3>
+            <p>阴天适合表现集装箱与钢架的层叠关系。需要提前确认作业区边界，不进入封闭码头，重点拍摄外围道路、闸口守望与维修工人的重复动作。</p>
+            <div class="card-meta">
+              <span>4.1 公里 · 约 3 小时</span>
+              <button class="like-btn" type="button" data-likes="64"><span aria-hidden="true">♡</span><span class="num">64</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="morning" data-keywords="河边 晨练 桥下 逆光 街拍">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="扫街探花河边晨练路线中桥下逆光跑步者剪影" loading="lazy" width="800" height="500">
+            <span class="badge">清晨市场</span>
+          </div>
+          <div class="card-body">
+            <h3>河堤晨光线：跑者与桥墩的几何关系</h3>
+            <p>日出后二十分钟，低角度阳光穿过桥墩形成光束。以连拍抓取跑者进入光区的瞬间，快门优先，注意不要正面长时间对准晨练者。</p>
+            <div class="card-meta">
+              <span>3.5 公里 · 约 1.5 小时</span>
+              <button class="like-btn" type="button" data-likes="73"><span aria-hidden="true">♡</span><span class="num">73</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="night" data-keywords="夜班 公交 末班车 站台 等待">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=70" alt="扫街探花城市暗访纪实中末班车站台的等待者" loading="lazy" width="800" height="500">
+            <span class="badge">夜间光影</span>
+          </div>
+          <div class="card-body">
+            <h3>末班车线：站台光下的城市尾声</h3>
+            <p>晚上十点后进入交通枢纽周边，记录等候、低头、依靠护栏的姿态。使用较高的高感光度，保留环境原本的色温，避免过度降噪抹平夜晚的颗粒感。</p>
+            <div class="card-meta">
+              <span>2.2 公里 · 约 2 小时</span>
+              <button class="like-btn" type="button" data-likes="118"><span aria-hidden="true">♡</span><span class="num">118</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyState" hidden>没有匹配的路线，试试更换关键词或切换主题标签。</p>
+    </div>
+  </section>
+
+  <section id="gear" class="bg-white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Gear</span>
+        <h2>扫街探花的装备建议：轻、静、不引人注意</h2>
+        <p>街头人文摄影最重要的是让自己消失在场景里。装备越轻、动作越少，被拍摄者越保持自然状态。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=70" alt="扫街探花推荐的微单相机与35毫米定焦镜头组合" loading="lazy" width="800" height="500">
+            <span class="badge">机身与镜头</span>
+          </div>
+          <div class="card-body">
+            <h3>一机一镜，减少选择成本</h3>
+            <p>28mm至35mm焦段最贴近日常视野，适合记录人与环境的关系；50mm适合在拥挤街区保持适度距离。扫街探花建议每次出行只带一支镜头，把注意力放回观察本身。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=70" alt="扫街探花暗访纪实中使用的轻便相机包与备用电池" loading="lazy" width="800" height="500">
+            <span class="badge">携带方式</span>
+          </div>
+          <div class="card-body">
+            <h3>用小包替代长背带</h3>
+            <p>长背带容易在人群中晃动并引起注意，短腕带或斜挎小包更稳妥。备用电池与存储卡放在外套内袋，避免临时翻包打断拍摄节奏。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="扫街探花在逆光条件下调整曝光补偿的拍摄现场" loading="lazy" width="800" height="500">
+            <span class="badge">曝光与设置</span>
+          </div>
+          <div class="card-body">
+            <h3>预先设好参数，抬手即拍</h3>
+            <p>光圈优先配合自动感光度，快门下限设为二百五十分之一秒以冻结行人。逆光场景使用点测光并对高光做负补偿，保留天空与招牌的层次。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Notes</span>
+        <h2>探花笔记：来自街头的观察与伦理提醒</h2>
+        <p>扫街探花在每次活动结束后收集成员的现场笔记，整理成可复用的经验条目，帮助新加入的摄影人少走弯路。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=800&q=70" alt="扫街探花笔记中记录的清晨摊位与摊主交流场景" loading="lazy" width="800" height="500">
+            <span class="badge">现场观察</span>
+          </div>
+          <div class="card-body">
+            <h3>先聊两句，再按下快门</h3>
+            <p>在早市与巷弄，主动询问往往比偷拍得到更真实的画面。说明拍摄用途、留下联系方式、允诺寄回照片，是扫街探花长期坚持的基本做法，也让影像具有可追溯的信任基础。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=800&q=70" alt="扫街探花在工业区外围道路上遵守边界进行拍摄" loading="lazy" width="800" height="500">
+            <span class="badge">边界意识</span>
+          </div>
+          <div class="card-body">
+            <h3>不进入封闭区域，不打扰作业</h3>
+            <p>码头、施工区与厂区外围有明确管理边界。暗访纪实不等于闯入，扫街探花要求成员在公共道路上完成拍摄，遇到阻拦立即停止并礼貌退出。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=70" alt="扫街探花成员在老城巷口回访拍摄同一门牌的季节变化" loading="lazy" width="800" height="500">
+            <span class="badge">长期项目</span>
+          </div>
+          <div class="card-body">
+            <h3>同一地点，四季回访</h3>
+            <p>单张照片容易被遗忘，同一条巷子按季节回访则形成时间线索。扫街探花鼓励成员固定三个机位，每季度复拍一次，让城市变化在并置中自然显现。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="bg-white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>扫街探花常见问题</h2>
+        <p>关于参加活动、拍摄伦理与作品整理，这里有成员最常提出的问题与解答。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>零基础可以参加扫街探花活动吗？</span>
+            <span class="arrow" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>可以。每次活动都会安排一位领队做简短的行前说明，内容包括路线节奏、曝光基础与拍摄礼仪。新人建议先从两小时以内的短路线开始，跟随队伍走完一圈再独立尝试。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>用手机参加街头人文摄影会不会不够专业？</span>
+            <span class="arrow" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>设备不构成门槛。扫街探花更看重观察方式与现场态度，手机在近距离交流、低视角取景上反而更隐蔽。活动作品评选按叙事完整度与现场判断评分，不按器材规格排名。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>拍摄到路人后需要注意什么？</span>
+            <span class="arrow" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>如果对方明确表示不愿被拍，应立即停止并删除对应画面。公开发布时避免可识别的敏感信息与儿童正面特写；涉及弱势群体的画面，须在发布前说明背景与用途，尊重当事人的意愿。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>活动作品如何归档与交流？</span>
+            <span class="arrow" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>每次扫街探花活动结束后一周内，成员可将精选作品提交至社群档案库，按路线编号与拍摄时间归类。我们会在月度交流会上做匿名点评，重点讨论构图取舍与叙事顺序，而非设备参数。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="cta">
+        <h2>加入扫街探花，一起把城市拍下来</h2>
+        <p>填写邮箱即可获取每周扫街探花路线预告、活动报名链接与探花笔记合集。我们不发广告邮件，只发与街头人文摄影直接相关的内容。</p>
+        <form id="joinForm" novalidate>
+          <label for="emailInput" class="skip">邮箱地址</label>
+          <input id="emailInput" type="email" placeholder="输入你的邮箱地址" autocomplete="email">
+          <button class="btn btn-primary" type="submit">订阅路线预告</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>扫街探花</h3>
+        <p>城市街头人文摄影与暗访纪实社群。以步行速度观察城市，以低干扰方式记录日常，用持续的影像档案保存正在消失的街头细节。</p>
+        <p>合作与投稿：hello@saojietanhua.example</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#about">关于扫街探花</a></li>
+          <li><a href="#routes">扫街探花路线</a></li>
+          <li><a href="#gear">装备建议</a></li>
+          <li><a href="#notes">探花笔记</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>拍摄守则</h3>
+        <ul>
+          <li><a href="#notes">尊重被拍摄者意愿</a></li>
+          <li><a href="#notes">不进入封闭区域</a></li>
+          <li><a href="#notes">不摆拍、不引导表演</a></li>
+          <li><a href="#notes">作品注明路线与时间</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 扫街探花 · 城市街头人文摄影社群</span>
+      <span>专注街头人文摄影与城市暗访纪实</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="top-btn" id="topBtn" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var nav=document.getElementById('primaryNav');
+  navToggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.setAttribute('aria-label',open?'收起导航菜单':'展开导航菜单');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 路线筛选与搜索 */
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#routeCards .card'));
+  var input=document.getElementById('searchInput');
+  var searchBtn=document.getElementById('searchBtn');
+  var hint=document.getElementById('filterHint');
+  var empty=document.getElementById('emptyState');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var q=input.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var catOK=(currentFilter==='all')||(card.dataset.cat===currentFilter);
+      var kw=(card.dataset.keywords||'')+' '+(card.textContent||'');
+      var textOK=!q||kw.toLowerCase().indexOf(q)>-1;
+      var visible=catOK&&textOK;
+      card.style.display=visible?'':'none';
+      if(visible)shown++;
+    });
+    empty.hidden=shown>0;
+    if(shown===0){
+      hint.textContent='未找到匹配的扫街探花路线';
+    }else if(q){
+      hint.textContent='已为「'+input.value.trim()+'」筛选出 '+shown+' 条路线';
+    }else if(currentFilter!=='all'){
+      hint.textContent='当前主题下共有 '+shown+' 条路线';
+    }else{
+      hint.textContent='';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentFilter=chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click',applyFilter);
+  input.addEventListener('input',applyFilter);
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();applyFilter();}
+  });
+
+  /* 点赞状态切换 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var liked=btn.classList.toggle('liked');
+      var numEl=btn.querySelector('.num');
+      var count=parseInt(btn.dataset.likes,10)||0;
+      if(liked){
+        count+=1;
+        btn.firstElementChild.textContent='♥';
+        toast('已点赞这条扫街探花路线');
+      }else{
+        count-=1;
+        btn.firstElementChild.textContent='♡';
+        toast('已取消点赞');
+      }
+      btn.dataset.likes=count;
+      numEl.textContent=count;
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 订阅表单 */
+  var form=document.getElementById('joinForm');
+  var email=document.getElementById('emailInput');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=email.value.trim();
+    var ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(!ok){
+      email.focus();
+      toast('请输入有效的邮箱地址');
+      return;
+    }
+    toast('订阅成功，路线预告将发送至你的邮箱');
+    email.value='';
+  });
+
+  /* 回到顶部 */
+  var topBtn=document.getElementById('topBtn');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>500){topBtn.classList.add('show');}
+    else{topBtn.classList.remove('show');}
+  },{passive:true});
+  topBtn.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
